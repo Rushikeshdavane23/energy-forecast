@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Energy Forecast{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="settings-header">
+    <h1>System Settings</h1>
+    <p>Configure your energy monitoring preferences</p>
+</div>
+
+<div class="settings-container">
+    <div class="settings-card">
+        <h2>Notification Settings</h2>
+        <div class="setting-item">
+            <label class="switch">
+                <input type="checkbox" id="notification-toggle">
+                <span class="slider round"></span>
+            </label>
+            <div class="setting-info">
+                <h3>Peak Hour Notifications</h3>
+                <p>Receive alerts when consumption approaches peak levels</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-card">
+        <h2>Consumption Threshold</h2>
+        <div class="setting-item">
+            <div class="slider-container">
+                <input type="range" min="2" max="6" step="0.1" value="4.0" class="slider" id="threshold-slider">
+                <div class="slider-value">Threshold: <span id="threshold-value">4.0</span> kW</div>
+            </div>
+            <div class="setting-info">
+                <h3>Peak Consumption Threshold</h3>
+                <p>Set the consumption level that triggers peak hour notifications</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-card">
+        <h2>Data Management</h2>
+        <div class="setting-item">
+            <button class="btn btn-danger" id="reset-data">Reset All Data</button>
+            <div class="setting-info">
+                <h3>Clear Historical Data</h3>
+                <p>Remove all consumption records and start fresh (cannot be undone)</p>
+            </div>
+        </div>
+        
+        <div class="setting-item">
+            <button class="btn btn-secondary" id="generate-data">Generate Sample Data</button>
+            <div class="setting-info">
+                <h3>Generate Sample Dataset</h3>
+                <p>Populate the system with sample data for testing and demonstration</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-actions">
+        <button class="btn btn-primary" id="save-settings">Save Settings</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const thresholdSlider = document.getElementById('threshold-slider');
+    const thresholdValue = document.getElementById('threshold-value');
+    const notificationToggle = document.getElementById('notification-toggle');
+    const saveButton = document.getElementById('save-settings');
+    
+    // Load current settings
+    fetch('/api/settings')
+        .then(response => response.json())
+        .then(settings => {
+            thresholdSlider.value = settings.threshold;
+            thresholdValue.textContent = settings.threshold;
+            notificationToggle.checked = settings.notification_enabled;
+        });
+    
+    // Update threshold value display
+    thresholdSlider.addEventListener('input', function() {
+        thresholdValue.textContent = this.value;
+    });
+    
+    // Save settings
+    saveButton.addEventListener('click', function() {
+        const settings = {
+            threshold: parseFloat(thresholdSlider.value),
+            notification_enabled: notificationToggle.checked
+        };
+        
+        fetch('/api/settings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(settings)
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert('Settings saved successfully!');
+        })
+        .catch(error => {
+            alert('Error saving settings: ' + error);
+        });
+    });
+    
+    // Generate sample data
+    document.getElementById('generate-data').addEventListener('click', function() {
+        if (confirm('Generate sample data? This will replace existing data.')) {
+            fetch('/api/generate_data', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    alert('Sample data generated successfully!');
+                })
+                .catch(error => {
+                    alert('Error generating data: ' + error);
+                });
+        }
+    });
+});
+</script>
+{% endblock %}

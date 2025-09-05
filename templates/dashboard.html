@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Energy Forecast{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Energy Consumption Dashboard</h1>
+    <button class="btn btn-generate" id="generate-data">Generate Sample Data</button>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Current Consumption</div>
+        <div class="stat-value" id="current-consumption">--</div>
+        <div class="stat-unit">kW</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Today's Peak</div>
+        <div class="stat-value" id="today-peak">--</div>
+        <div class="stat-unit">kW</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Forecasted Peak</div>
+        <div class="stat-value" id="forecast-peak">--</div>
+        <div class="stat-unit">kW</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Peak Hour</div>
+        <div class="stat-value" id="peak-hour">--</div>
+        <div class="stat-unit">Hour</div>
+    </div>
+</div>
+
+<div class="charts-grid">
+    <div class="chart-card">
+        <h2>Energy Consumption (Last 48 Hours)</h2>
+        <div class="chart-container">
+            <canvas id="consumption-chart"></canvas>
+        </div>
+    </div>
+    <div class="chart-card">
+        <h2>Consumption Forecast (Next 24 Hours)</h2>
+        <div class="chart-container">
+            <canvas id="forecast-chart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="additional-info">
+    <div class="info-card">
+        <h2>Peak Hours Analysis</h2>
+        <div class="chart-container">
+            <canvas id="peak-hours-chart"></canvas>
+        </div>
+    </div>
+    <div class="info-card">
+        <h2>Top Peak Hours</h2>
+        <div class="peak-hours-list" id="peak-hours-list">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+<div id="loading-indicator" class="empty-state">
+    <p>Loading energy data...</p>
+    <p>If this takes too long, <a href="#" id="load-demo-data">click here to load demo data</a></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

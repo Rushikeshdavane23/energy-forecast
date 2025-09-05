@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Energy Forecast{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="analytics-header">
+    <h1>Energy Consumption Analytics</h1>
+    <p>Detailed analysis of your energy usage patterns and trends</p>
+</div>
+
+<div class="analytics-stats">
+    <div class="analytics-card">
+        <h2>Today vs Yesterday</h2>
+        <div class="comparison-grid">
+            <div class="comparison-item">
+                <h3>Today</h3>
+                <div class="comparison-value" id="today-avg">--</div>
+                <div class="comparison-label">Average Consumption</div>
+            </div>
+            <div class="comparison-item">
+                <h3>Yesterday</h3>
+                <div class="comparison-value" id="yesterday-avg">--</div>
+                <div class="comparison-label">Average Consumption</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="analytics-card">
+        <h2>Weekly Comparison</h2>
+        <div class="comparison-grid">
+            <div class="comparison-item">
+                <h3>This Week</h3>
+                <div class="comparison-value" id="this-week-avg">--</div>
+                <div class="comparison-label">Average Consumption</div>
+            </div>
+            <div class="comparison-item">
+                <h3>Last Week</h3>
+                <div class="comparison-value" id="last-week-avg">--</div>
+                <div class="comparison-label">Average Consumption</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="analytics-chart">
+    <h2>Consumption Trends (Last 7 Days)</h2>
+    <div class="chart-container">
+        <canvas id="trend-chart"></canvas>
+    </div>
+</div>
+
+<div class="recommendations">
+    <h2>Energy Saving Recommendations</h2>
+    <div class="recommendation-list">
+        <div class="recommendation-item">
+            <h3>Shift Usage to Off-Peak Hours</h3>
+            <p>Consider running high-consumption appliances during off-peak hours (10 PM - 6 AM) to reduce costs.</p>
+        </div>
+        <div class="recommendation-item">
+            <h3>Upgrade to Energy-Efficient Appliances</h3>
+            <p>Energy Star rated appliances can reduce your consumption by up to 30%.</p>
+        </div>
+        <div class="recommendation-item">
+            <h3>Implement Smart Thermostat</h3>
+            <p>Smart thermostats can optimize HVAC usage and save up to 10-15% on energy bills.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}
